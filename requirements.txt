@@ -1,0 +1,5 @@
+# Windows 64-bit, Python 3.12
+playwright==1.60.0
+pywin32==312; sys_platform == "win32"
+# 用于构建单文件 Windows 程序
+pyinstaller==6.21.0

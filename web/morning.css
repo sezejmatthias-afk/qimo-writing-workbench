@@ -1,0 +1,237 @@
+/* 晨报与周报：只在本页命名空间内样式，沿用 theme.css 的宣纸、朱砂和山水色。 */
+.morn-page{min-width:0}
+.morn-page .pagehead{margin-bottom:19px;flex-wrap:wrap}
+.morn-page .pagehead>div:first-child{min-width:0}
+.morn-page .pagehead h1{overflow-wrap:anywhere}
+
+/* 首屏题头：river.png 只在这里做局部山水底。 */
+.morn-hero{position:relative;isolation:isolate;overflow:hidden;margin-bottom:18px;border:1px solid #eadccc;border-radius:24px;background:linear-gradient(104deg,#fbf5eb 0%,#f5ebdc 100%);box-shadow:0 5px 20px #7a573108}
+.morn-hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("assets/river.png") right 48%/cover no-repeat;opacity:.54;-webkit-mask-image:linear-gradient(90deg,transparent 18%,#000 72%);mask-image:linear-gradient(90deg,transparent 18%,#000 72%)}
+.morn-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(92deg,#fdf7edf5 0%,#fbf2e4e8 40%,#f8eddea6 66%,#f5e8d24a 100%)}
+.morn-hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,.58fr);gap:28px;align-items:center;padding:clamp(25px,3vw,40px)}
+.morn-hero.is-empty .morn-hero-inner{grid-template-columns:minmax(0,800px)}
+.morn-hero-copy{min-width:0;max-width:780px}
+.morn-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;color:#846956;font-size:13px;line-height:1.7;letter-spacing:.02em}
+.morn-kicker>svg{color:#a36e56}
+.morn-kicker .tag{margin:0}
+.morn-live-tag{display:inline-flex;align-items:center;border:1px solid #e6d4c3;border-radius:99px;background:#fffaf2c9;color:#907060;padding:2px 9px;font-size:12px;line-height:1.7;white-space:nowrap}
+.morn-focus-label{margin-top:18px;color:#a07663;font-size:12px;letter-spacing:.14em}
+.morn-hero h2{max-width:23em;margin-top:5px;color:#3f322b;font-size:clamp(25px,2.35vw,36px);line-height:1.52;letter-spacing:.025em;overflow-wrap:anywhere}
+.morn-next{max-width:46em;margin-top:17px;padding-left:14px;border-left:2px solid #d1a08d}
+.morn-next-label{display:block;color:#996f5d;font-size:12px;letter-spacing:.06em}
+.morn-next-text{margin:2px 0 0;color:#5a483e;font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+.morn-hero-copy>.morn-next-text{max-width:48em;margin-top:16px;font-size:15px;line-height:1.9}
+.morn-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:21px}
+.morn-hero .btn:not(.primary){background:#fffaf3d9;border-color:#e1cfbd;color:#725044}
+.morn-hero .btn.primary{box-shadow:0 5px 14px #98513b26}
+.morn-hero-side{display:grid;gap:0;align-content:center;min-width:0;border:1px solid #eadccc;border-radius:18px;background:#fffaf2d9;padding:10px 17px;box-shadow:0 5px 17px #7a573112;backdrop-filter:blur(3px)}
+.morn-stat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eee1d3}
+.morn-stat:last-child{border-bottom:0}
+.morn-stat span{flex:none;color:#8d7969;font-size:12.5px}
+.morn-stat b{min-width:0;color:#4a372d;font-size:15px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* 状态、错误和刷新提示 */
+.morn-banner{display:flex;align-items:flex-start;gap:9px;margin-bottom:12px;border:1px solid #eedfcf;border-radius:13px;background:#fbf5ec;color:#876345;padding:11px 14px;font-size:13px;line-height:1.75}
+.morn-banner>svg{flex:none;margin-top:3px}
+.morn-banner.is-error{border-color:#efd4c9;background:#fdf2ed;color:#96503f}
+.morn-banner.is-refresh{border-color:#e8e2da;background:#f8f5f0;color:#887a6d}
+.morn-banner .btn{flex:none;margin-left:auto}
+.morn-state{padding:46px 24px;text-align:center}
+.morn-state-inner{max-width:480px;margin:0 auto}
+.morn-state h2{margin-bottom:8px;font-size:23px}
+.morn-state p{font-size:13.5px;line-height:1.9;overflow-wrap:anywhere}
+.morn-state .small{margin-top:5px}
+.morn-state-icon,.morn-spinner{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:18px;background:var(--pink);color:var(--red)}
+.morn-state-icon{background:#f8eae4}
+.morn-spinner{background:#f3eee7;color:#8d7664}
+.morn-spinner svg{animation:morn-turn 1.7s linear infinite}
+.morn-state-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}
+@keyframes morn-turn{to{transform:rotate(360deg)}}
+
+/* 主栏与辅栏 */
+.morn-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(310px,.92fr);gap:18px;align-items:start;min-width:0}
+.morn-primary,.morn-side{min-width:0}
+.morn-primary .morn-card{padding:22px 25px}
+.morn-side .morn-card{padding:19px 20px}
+.morn-card{min-width:0}
+.morn-card .sectionhead{margin-bottom:12px}
+.morn-card .sectionhead h2{font-size:20px}
+.morn-side .morn-card .sectionhead h2{font-size:18px}
+.morn-card-note{margin:0 0 11px;color:#8a7d72;font-size:12.5px;line-height:1.8;overflow-wrap:anywhere}
+.morn-card-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #f0ebe4}
+.morn-card-foot .flex{gap:6px}
+.morn-empty{display:flex;align-items:flex-start;gap:12px;padding:6px 0 2px;color:var(--muted)}
+.morn-empty-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#f8eee6;color:#aa6553}
+.morn-empty b{display:block;color:#54463d;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.morn-empty p{margin-top:3px;font-size:12.5px;line-height:1.8;overflow-wrap:anywhere}
+.morn-empty-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* 今日写作目标 */
+.morn-goal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.morn-goal-cell{min-width:0;border:1px solid #eee5db;border-radius:14px;background:#fbf8f3;padding:12px 14px}
+.morn-goal-cell span{display:block;color:#8b796c;font-size:12px}
+.morn-goal-cell b{display:block;margin-top:3px;color:#49382e;font-size:24px;line-height:1.35;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.morn-progress-row{display:flex;align-items:center;gap:11px;margin-top:14px}
+.morn-progress-row>b{flex:none;min-width:38px;color:#9a5144;font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.morn-progress{flex:1;min-width:0;height:8px;overflow:hidden;border-radius:99px;background:#f1e7dc}
+.morn-progress>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d7ad97,#b96453)}
+.morn-progress-note{margin-top:10px;color:#78685c;font-size:12.5px;line-height:1.8;overflow-wrap:anywhere}
+
+/* 今日待办 */
+.morn-tasks{list-style:none;margin:0;padding:0;display:grid}
+.morn-tasks li{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid #f0ece6;color:#51443b;font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+.morn-tasks li:first-child{padding-top:2px}
+.morn-tasks li:last-child{border-bottom:0;padding-bottom:2px}
+.morn-task-no{display:grid;place-items:center;flex:none;width:24px;height:24px;margin-top:2px;border-radius:8px;background:#f8eee6;color:#a45d4c;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.morn-task-text{min-width:0}
+
+/* 风险提醒与平台待核变化 */
+.morn-note-list{display:grid;gap:8px}
+.morn-note-row{display:flex;align-items:flex-start;gap:10px;min-width:0;border:1px solid #f1e2d3;border-radius:12px;background:#fbf5ee;padding:11px 12px;color:#6e5143}
+.morn-note-row>.morn-note-mark{flex:none;margin-top:2px;color:#ad654f}
+.morn-note-row>p{min-width:0;margin:0;color:#684f42;font-size:13.5px;line-height:1.8;overflow-wrap:anywhere}
+.morn-note-row+.morn-note-row{margin-top:0}
+
+/* 今日常识 */
+.morn-tipcard{border-color:#e0e8de;background:linear-gradient(145deg,#fffefd 0%,#f8faf5 100%)}
+.morn-tipcard .sectionhead h2 svg{color:#60806b}
+.morn-tip{min-width:0}
+.morn-tip-title{margin:1px 0 5px;color:#3e5645;font-family:var(--song);font-size:18px;line-height:1.55;letter-spacing:.02em;overflow-wrap:anywhere}
+.morn-tip-text{margin:0;color:#687167;font-size:13.5px;line-height:1.95;white-space:pre-line;overflow-wrap:anywhere}
+
+/* 最近七日：无记录不画成 0，条形只表示已记录日之间的相对长短。 */
+.morn-week-list{display:grid;gap:0}
+.morn-week-row{display:grid;grid-template-columns:74px minmax(0,1fr) 86px;align-items:center;gap:8px;width:100%;min-width:0;padding:8px 2px;border-bottom:1px solid #f1ede7;border-radius:0;color:#5e5046}
+.morn-week-row:last-child{border-bottom:0}
+.morn-week-row:hover{background:#fcf7f0;color:#5e5046}
+.morn-week-row.is-today{background:#fdf8f2}
+.morn-week-label{display:flex;flex-direction:column;min-width:0;color:#6f6258;font-size:12.5px;line-height:1.35}
+.morn-week-label small{color:#a09386;font-size:11.5px;font-variant-numeric:tabular-nums}
+.morn-week-track{display:block;min-width:0;height:8px;overflow:hidden;border-radius:99px;background:#f2ebe3}
+.morn-week-track>i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d8af99,#b46554)}
+.morn-week-row.is-missing .morn-week-track{background:repeating-linear-gradient(135deg,#f0eae3 0,#f0eae3 4px,#f8f4ee 4px,#f8f4ee 8px)}
+.morn-week-value{min-width:0;color:#4e4138;font-size:12.5px;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.morn-week-row.is-missing .morn-week-value{color:#a19589;font-weight:500}
+.morn-week-sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;margin-top:3px;padding-top:11px;border-top:1px solid var(--line);color:#74675c;font-size:12.5px;line-height:1.7}
+.morn-week-sum span:last-child{color:#9a8f84}
+
+/* 一周动态 */
+.morn-news{padding:12px 0;border-bottom:1px solid #f0ece6}
+.morn-news:first-of-type{padding-top:2px}
+.morn-news:last-of-type{border-bottom:0}
+.morn-news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0;margin-bottom:5px}
+.morn-news-meta small{font-size:11.5px;font-variant-numeric:tabular-nums}
+.morn-news-title{margin:0;color:#46372e;font-family:var(--song);font-size:17px;line-height:1.55;overflow-wrap:anywhere}
+.morn-news-title a{color:#46372e;text-decoration:none}
+.morn-news-title a:hover{color:var(--red);text-decoration:underline}
+.morn-news-title a svg{margin-left:4px;vertical-align:-2px}
+.morn-news-text{margin:5px 0 0;color:#77695e;font-size:12.5px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere}
+.morn-warn{display:flex;align-items:flex-start;gap:4px;margin-top:6px;color:#9b7349;font-size:11.5px;line-height:1.7;overflow-wrap:anywhere}
+.morn-warn svg{flex:none;margin-top:2px}
+
+/* 手动动态来源台账 */
+.morn-ledger-list{display:grid}
+.morn-ledger-item{min-width:0;padding:10px 0;border-bottom:1px solid #f0ece6}
+.morn-ledger-item:first-child{padding-top:2px}
+.morn-ledger-item:last-child{border-bottom:0;padding-bottom:2px}
+.morn-ledger-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.morn-ledger-title{min-width:0;color:#514239;font-size:13.5px;font-weight:600;line-height:1.65;overflow-wrap:anywhere}
+.morn-ledger-title a{color:#514239;text-decoration:none}
+.morn-ledger-title a:hover{color:var(--red);text-decoration:underline}
+.morn-ledger-title a svg{margin-left:3px;vertical-align:-2px}
+.morn-delete{flex:none;color:#b4a397}
+.morn-delete:hover{color:var(--red)}
+.morn-ledger-meta{margin-top:1px;color:#9a8b7e;font-size:11.5px;line-height:1.7;font-variant-numeric:tabular-nums}
+.morn-ledger-text{margin:4px 0 0;color:#7b6d62;font-size:12.5px;line-height:1.75;overflow-wrap:anywhere}
+
+/* 往期回看 */
+.morn-archive-list{display:grid}
+.morn-archive-row{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 0;border-bottom:1px solid #f0ece6}
+.morn-archive-row:first-child{padding-top:2px}
+.morn-archive-row:last-child{border-bottom:0;padding-bottom:2px}
+.morn-archive-main{display:grid;flex:1 1 170px;gap:2px;min-width:0;text-align:left}
+.morn-archive-date{color:#a58975;font-size:11.5px;line-height:1.6;font-variant-numeric:tabular-nums}
+.morn-archive-title{color:#4d3d33;font-size:13.5px;font-weight:600;line-height:1.65;overflow-wrap:anywhere}
+.morn-archive-main small{white-space:normal;font-size:11.5px;line-height:1.6}
+.morn-archive-main:hover .morn-archive-title{color:var(--red)}
+.morn-archive-tools{display:flex;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end;gap:2px;max-width:44%}
+.morn-file-link{display:inline-flex;align-items:center;gap:3px;border-radius:7px;color:#8f6555;padding:4px 5px;font-size:12px;line-height:1.5;text-decoration:none;white-space:nowrap}
+.morn-file-link:hover{background:#f8ebe3;color:var(--red)}
+.morn-file-button{text-decoration:none}
+
+/* 设置弹窗 */
+.morn-modal-lead{margin:0 0 13px;color:#7e7064;font-size:13px;line-height:1.85;overflow-wrap:anywhere}
+.morn-set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.morn-set-status{display:grid;gap:2px;min-width:0;border:1px solid var(--line);border-radius:14px;background:#faf7f2;padding:11px 14px}
+.morn-set-status span{color:#8d7d70;font-size:12px;line-height:1.6}
+.morn-set-status b{color:#4c3c32;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.morn-set-status small{font-size:11.5px;line-height:1.7;overflow-wrap:anywhere}
+.morn-setting{min-width:0;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.morn-setting .choice{display:flex;margin:0 0 6px;font-size:13px}
+.morn-setting input:disabled{opacity:.6}
+.morn-help{margin:4px 0 0;color:#897b6f;font-size:12.5px;line-height:1.85;overflow-wrap:anywhere}
+.morn-channel-title{margin-bottom:4px;color:#5d4d43;font-size:13.5px;font-weight:600}
+.morn-setting .btn{margin-top:8px}
+
+/* 往期详情 */
+.morn-archive-detail{min-width:0}
+.morn-detail-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px 8px;margin-bottom:5px}
+.morn-detail-meta small{color:#9d8b7c;font-size:11.5px;font-variant-numeric:tabular-nums}
+.morn-detail-meta+.small{margin-bottom:0}
+.morn-quote{margin:14px 0 0;border-left:3px solid #d2a38f;border-radius:0 12px 12px 0;background:#fbf5ed;color:#5d493e;padding:12px 15px;font-family:var(--song);font-size:16px;line-height:1.75;overflow-wrap:anywhere}
+.morn-detail-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0 0}
+.morn-detail-stat{min-width:0;border:1px solid #eee5db;border-radius:13px;background:#fbf8f3;padding:10px 13px}
+.morn-detail-stat span{display:block;color:#8b796c;font-size:12px}
+.morn-detail-stat b{display:block;margin-top:2px;color:#49382e;font-size:19px;line-height:1.5;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.morn-detail-block{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);min-width:0}
+.morn-detail-block h3{margin:0 0 7px;color:#49392f;font-family:var(--song);font-size:17px;line-height:1.5}
+.morn-detail-block h4{margin:0 0 3px;color:#3f5545;font-family:var(--song);font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+.morn-detail-text{margin:0;color:#6b7369;font-size:13.5px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere}
+.morn-detail-list{margin:0;padding-left:1.3em;color:#5d5046;font-size:13.5px;line-height:1.85}
+.morn-detail-list li{margin:4px 0;overflow-wrap:anywhere}
+.morn-detail-block .morn-news:last-of-type{padding-bottom:0;border-bottom:0}
+.morn-confirm-title{margin:0;color:#47372e;font-family:var(--song);font-size:19px;line-height:1.6;overflow-wrap:anywhere}
+
+/* 窄屏：信息和按钮换行，不横向溢出。 */
+@media(max-width:1180px){
+ .morn-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:900px){
+ .morn-hero-inner{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+ .morn-hero-side{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;padding:2px 15px}
+ .morn-stat{display:grid;gap:1px;border-bottom:0;border-right:1px solid #eee1d3;padding:11px 0}
+ .morn-stat:last-child{border-right:0}
+ .morn-stat b{text-align:left}
+}
+@media(max-width:700px){
+ .morn-page .pagehead{margin-bottom:16px}
+ .morn-primary .morn-card,.morn-side .morn-card{padding:16px}
+ .morn-card .sectionhead h2{font-size:19px}
+ .morn-side .morn-card .sectionhead h2{font-size:18px}
+ .morn-hero{border-radius:21px}
+ .morn-hero-inner{padding:22px 20px}
+ .morn-hero h2{font-size:clamp(23px,6.2vw,30px)}
+ .morn-kicker{font-size:12px}
+ .morn-hero-side{padding:2px 12px;gap:0 12px}
+ .morn-stat span{font-size:11.5px}
+ .morn-stat b{font-size:14px}
+ .morn-goal-cell b{font-size:22px}
+ .morn-week-row{grid-template-columns:64px minmax(0,1fr) 78px;gap:6px}
+ .morn-file-link{padding:4px}
+ .morn-archive-tools{max-width:50%}
+ .morn-banner{flex-wrap:wrap}
+ .morn-banner .btn{margin-left:0}
+}
+@media(max-width:520px){
+ .morn-hero-inner{padding:20px 17px}
+ .morn-hero-side{grid-template-columns:minmax(0,1fr);gap:0}
+ .morn-stat{display:flex;align-items:baseline;justify-content:space-between;border-right:0;border-bottom:1px solid #eee1d3}
+ .morn-stat:last-child{border-bottom:0}
+ .morn-stat b{text-align:right}
+ .morn-set-grid,.morn-detail-stats{grid-template-columns:minmax(0,1fr)}
+ .morn-archive-row{flex-wrap:wrap}
+ .morn-archive-main{flex-basis:140px}
+ .morn-archive-tools{max-width:100%;justify-content:flex-start;margin-left:auto}
+ .morn-actions .btn{flex:1 1 auto}
+ .morn-card-foot .flex{width:100%}
+}

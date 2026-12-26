@@ -1,0 +1,65 @@
+/* 栖墨 · 全书检查（仅本页使用的 rv-* 类名） */
+.rv-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.rv-stat{position:relative;background:linear-gradient(160deg,#fffefd 0%,#fbf7f0 100%);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;min-width:0;box-shadow:0 3px 10px #604b3204}
+.rv-stat:before{content:"";position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,#c2955d66,transparent)}
+.rv-stat small{display:block;color:#948779;letter-spacing:.12em;font-size:12px}
+.rv-stat b{display:block;font-family:var(--song);font-size:30px;line-height:1.35;color:#3d342d;letter-spacing:.02em;margin:2px 0 1px}
+.rv-stat span{font-size:11.5px;color:#9a8d80;letter-spacing:.03em}
+.rv-section{margin-top:18px}
+.rv-sub{font-family:var(--song);font-size:15px;font-weight:600;color:#5c4a3a;margin:18px 0 6px;padding-left:11px;border-left:3px solid var(--red)}
+.rv-sub:first-child{margin-top:0}
+.rv-sub small{font-weight:400;color:#9a8d80;font-size:11px;margin-left:4px;letter-spacing:.04em}
+
+.rv-bar{position:relative;height:8px;border-radius:99px;background:#f1ece4;overflow:hidden}
+.rv-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c98f6f,#aa5044);min-width:2px}
+.rv-pov .rv-bar i{background:linear-gradient(90deg,#8ba894,#477061)}
+.rv-pov.rv-unknown .rv-bar i{background:linear-gradient(90deg,#d8bd92,#94672f)}
+
+.rv-person{display:grid;grid-template-columns:minmax(150px,1.05fr) minmax(0,1.8fr);gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid #f0ece6}
+.rv-person:last-child{border-bottom:0}
+.rv-who{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.rv-rank{font:11px Georgia,serif;color:#b3a596;letter-spacing:.08em}
+.rv-name{font-family:var(--song);font-size:17px;font-weight:bold;color:#3d342d;letter-spacing:.02em}
+.rv-name:hover{color:var(--red)}
+.rv-who small{flex-basis:100%;color:var(--muted);font-size:12px}
+.rv-who small .inline{font-size:12px}
+.rv-bars{min-width:0}
+.rv-bars small{display:block;margin-top:4px;font-size:11.5px;color:#9a8d80;letter-spacing:.02em}
+.rv-more{margin-top:10px}
+.rv-more summary{font-size:12.5px}
+.rv-empty{padding:18px 2px}
+
+.rv-pov{padding:10px 0;border-bottom:1px solid #f0ece6}
+.rv-pov:last-child{border-bottom:0}
+.rv-povhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.rv-povhead b{font-family:var(--song);font-size:15px;letter-spacing:.02em}
+.rv-povhead span{font-size:12px;color:#8b7d6f;font-variant-numeric:tabular-nums}
+.rv-pov small{display:block;margin-top:4px;font-size:11.5px;color:#9a8d80}
+
+.rv-repeat{padding:12px 0;border-bottom:1px solid #f0ece6}
+.rv-repeat:last-child{border-bottom:0}
+.rv-quote{margin:0 0 8px;padding:8px 14px;background:#faf7f2;border-left:3px solid #c9a37c;border-radius:3px 10px 10px 3px;font-family:var(--song);font-size:14px;line-height:1.85;color:#5a4d40;white-space:pre-wrap;word-break:break-word}
+.rv-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.rv-links small{color:#9a8d80}
+.rv-links .inline{font-size:12.5px}
+
+.rv-row{padding:11px 0}
+.rv-row small{display:block;color:#9a8d80;font-size:12px;margin-top:2px}
+.rv-issue{display:flex;gap:8px;align-items:flex-start;margin:8px 0;padding:10px 13px;background:#fbf3ec;border:1px solid #f1e2d5;border-radius:11px;color:#7a5a45;font-size:13px;line-height:1.75}
+.rv-issue svg{color:#b97355;margin-top:4px}
+.rv-issue p{margin:0;color:inherit}
+.rv-issue .rv-links{margin-top:6px}
+.rv-hint{margin:6px 0;font-size:12.5px;color:#8a7c6e;line-height:1.8}
+
+.rv-fs{padding:11px 0;border-bottom:1px solid #f0ece6}
+.rv-fs:last-child{border-bottom:0}
+.rv-fshead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+.rv-fshead b{font-family:var(--song);font-size:15px}
+.rv-fs>small{display:block;margin-top:5px;color:#9a8d80;font-size:11.5px}
+.rv-steps{display:grid;gap:4px}
+.rv-step{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;font-size:12.5px;color:#6f6256}
+.rv-step b{font-weight:500}
+.rv-step .inline{font-size:12px}
+
+@media(max-width:1060px){.rv-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.rv-person{grid-template-columns:minmax(0,1fr);gap:6px}.rv-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rv-stat b{font-size:24px}.rv-quote{font-size:13.5px}}

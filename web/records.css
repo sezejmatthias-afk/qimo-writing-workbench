@@ -1,0 +1,72 @@
+/* 连载复盘 · 阅读与收藏 / 周复盘 / AI 使用登记 / 变现路线 的局部样式（records.js 专用） */
+.rec-toolbar,.rec-weekbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-bottom:16px}
+.rec-toolbar .field,.rec-weekbar .field{margin-bottom:0;flex:0 1 190px}
+.rec-toolbar select,.rec-weekbar select,.rec-weekbar input[type=date]{width:auto;min-width:130px}
+.rec-toolbar .grow,.rec-weekbar .grow{flex:1}
+.rec-toolbar>.btn,.rec-weekbar>.btn{align-self:flex-end}
+
+/* CSS 条形图：章名 / 条形 / 人数 / 相邻比较 */
+.rec-chart{display:grid;gap:0;margin-top:4px}
+.rec-bar{display:grid;grid-template-columns:minmax(170px,250px) minmax(80px,1fr) 76px 166px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #eee8e0}
+.rec-bar:last-child{border-bottom:0;padding-bottom:2px}
+.rec-bar:first-child{padding-top:2px}
+.rec-barlabel{display:grid;gap:2px;min-width:0}
+.rec-barlabel b{font-size:13.5px;font-weight:600;color:#4a3f37;line-height:1.5;overflow-wrap:anywhere}
+.rec-barlabel small{font-size:11.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.rec-track{height:9px;border-radius:999px;background:#f1ece5;overflow:hidden;min-width:40px}
+.rec-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#d6a48c,#b26450 68%,#9c4a3d);min-width:0}
+.rec-barval{font-size:12.5px;color:#5d5147;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rec-drop{font-size:12px;line-height:1.5;text-align:right;white-space:nowrap;color:#817872}
+.rec-drop.down{color:#a14f42}
+.rec-drop.up{color:#4f7460}
+.rec-drop.na{color:#9b8f84;white-space:normal}
+.rec-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.rec-chartnote{font-size:12px;color:var(--muted);line-height:1.9;margin-top:10px}
+
+/* 周复盘指标与每日行 */
+.rec-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:11px;margin-bottom:14px}
+.rec-kpi{display:grid;gap:3px;align-content:start;padding:12px 14px;background:#fbf9f5;border:1px solid #efeadf;border-radius:14px;min-width:0}
+.rec-kpi b{font:600 20px Georgia,'Songti SC',serif;color:#483a31;line-height:1.35;letter-spacing:.01em;overflow-wrap:anywhere}
+.rec-kpi span{font-size:12px;color:#75695f}
+.rec-kpi small{font-size:11.5px;color:var(--muted);line-height:1.65}
+.rec-dayrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #f1ede6;font-size:13px;color:#574b41}
+.rec-dayrow:last-child{border-bottom:0;padding-bottom:2px}
+.rec-dayrow b{font-weight:600;color:#4a3f37;white-space:nowrap}
+.rec-dayrow b small{font-weight:400;color:var(--muted);font-size:11.5px}
+.rec-dayrow>span{text-align:right;min-width:0;overflow-wrap:anywhere;line-height:1.8}
+.rec-dayrow .tag{margin:0 2px}
+.rec-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:10px;padding-top:13px;font-size:13px;color:#76685e}
+.rec-total b{font:600 21px Georgia,'Songti SC',serif;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rec-num{font-variant-numeric:tabular-nums;white-space:nowrap;color:#4f4239}
+.rec-misses{display:grid;gap:4px}
+.rec-misses p{font-size:13px;line-height:1.9;color:#6d6055}
+.rec-misses b{color:#4a3f37}
+.rec-list{margin-top:12px}
+
+/* 变现路线：偏好、分组小标题 */
+.rec-pref{display:grid;margin-bottom:13px}
+.rec-prefrow{display:grid;grid-template-columns:minmax(112px,160px) minmax(0,1fr);gap:6px 14px;align-items:start;padding:9px 0;border-bottom:1px dashed #eee8e0;font-size:13px}
+.rec-prefrow:last-child{border-bottom:0;padding-bottom:2px}
+.rec-prefrow>b{font-weight:500;color:#6b5e53;line-height:1.8}
+.rec-prefrow>div{min-width:0;line-height:1.8;color:#5d5147}
+.rec-h{margin:16px 0 3px;font-size:13px;font-weight:600;color:#71614f;letter-spacing:.03em}
+.rec-pref+.notice{margin-top:2px}
+
+@media(max-width:1060px){
+  .rec-bar{grid-template-columns:minmax(150px,200px) minmax(60px,1fr) 68px 150px;gap:9px}
+}
+@media(max-width:900px){
+  .rec-bar{grid-template-columns:minmax(0,1fr) auto;row-gap:7px;column-gap:10px}
+  .rec-barlabel{grid-column:1/-1}
+  .rec-track{grid-column:1/-1}
+  .rec-barval{text-align:left}
+  .rec-drop{text-align:right;white-space:normal}
+  .rec-drop.na{text-align:right}
+}
+@media(max-width:700px){
+  .rec-toolbar .field,.rec-weekbar .field{flex:1 1 140px}
+  .rec-toolbar>.btn,.rec-weekbar>.btn{flex:0 0 auto}
+  .rec-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec-prefrow{grid-template-columns:minmax(0,1fr)}
+  .rec-dayrow{align-items:flex-start}
+}
